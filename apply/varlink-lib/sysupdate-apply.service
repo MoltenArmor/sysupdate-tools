@@ -1,0 +1,10 @@
+# /etc/systemd/system/sysupdate-apply.service
+[Unit]
+Description=Apply a sysupdate to the affected services
+Requires=sysupdate-apply.socket
+After=sysupdate-apply.socket
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/sysupdate-apply.py
+Restart=on-failure

@@ -1,0 +1,20 @@
+# /etc/sysupdate.caddy.d/10-caddy.transfer
+[Transfer]
+Verify=no
+
+[Source]
+# 【关键】url-file只能落到regular-file/partition，落不到directory
+# 目录型必须用url-tar——一个tar包，解包成目录树
+Type=url-tar
+# 如需按 Machine ID 做灰度分流，改为 Path=https://pkgmirror.internal/pkgs/caddy/%m
+Path=https://pkgmirror.internal/pkgs/caddy
+MatchPattern=caddy_@v.tar.gz
+
+[Target]
+Type=directory
+# 这里的Path是父目录，版本目录落在它下面：/opt/caddy/caddy_1002-2.11.9/
+Path=/opt/caddy
+MatchPattern=caddy_@v
+# 在/opt/caddy/下原子维护一个指向最新版本目录的current软链接
+CurrentSymlink=current
+InstancesMax=3

@@ -1,0 +1,11 @@
+# /etc/systemd/system/sysupdate-apply.socket
+[Unit]
+Description=Varlink consumer for sysupdate completion notifications
+
+[Socket]
+ListenStream=/run/systemd/sysupdate/notify/io.example.apply
+FileDescriptorName=varlink
+SocketMode=0644
+
+[Install]
+WantedBy=sockets.target

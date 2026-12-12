@@ -1,0 +1,13 @@
+# /etc/systemd/system/sysupdate-watch.service
+[Unit]
+Description=Watch the current symlink of every sysupdate component
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/watch-sysupdate.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

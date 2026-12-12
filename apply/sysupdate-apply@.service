@@ -1,0 +1,10 @@
+# /etc/systemd/system/sysupdate-apply@.service
+[Unit]
+Description=Apply a sysupdate to the affected services
+DefaultDependencies=no
+Conflicts=shutdown.target
+After=local-fs.target
+Before=shutdown.target
+
+[Service]
+ExecStart=/usr/local/bin/sysupdate-apply.py

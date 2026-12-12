@@ -1,0 +1,23 @@
+# /etc/sysupdate.caddy.d/10-caddy.transfer
+[Transfer]
+# 内网测试暂关GPG签名验证（仍会校验SHA256SUMS里的文件哈希）；生产建议开启并配公钥
+Verify=no
+
+[Source]
+Type=url-file
+# 注意末尾不要多写斜杠——systemd 自己会拼 /SHA256SUMS
+# 如需按 Machine ID 做灰度分流，改为 Path=https://pkgmirror.internal/pkgs/caddy/%m
+Path=https://pkgmirror.internal/pkgs/caddy
+MatchPattern=caddy_@v.zst
+
+[Target]
+Type=regular-file
+# 隔离存放各个历史版本的目录
+Path=/opt/caddy
+MatchPattern=caddy_@v
+# 【关键】下载解压后赋予可执行权限！否则默认没有+x权限
+Mode=0755
+# 最多保留3个历史版本，第4个出现时自动删除最老版本（自带GC）
+InstancesMax=3
+# 在/opt/caddy/下原子维护一个指向最新版本的current软链接
+CurrentSymlink=current

@@ -1,0 +1,17 @@
+pkgmirror.internal {
+    # 25% 灰度桶：Machine ID 前 3 位 000~3ff
+    @canary path_regexp canary ^/pkgs/caddy/(?:[0-3][0-9a-f]{2})[0-9a-f]{29}/(?P<file>.+)$
+    handle @canary {
+        root * /var/www/pkgs/caddy/canary
+        rewrite * /{http.regexp.file}
+        file_server
+    }
+
+    # 其余节点走稳定通道
+    @stable path_regexp stable ^/pkgs/caddy/[0-9a-f]{32}/(?P<file>.+)$
+    handle @stable {
+        root * /var/www/pkgs/caddy/stable
+        rewrite * /{http.regexp.file}
+        file_server
+    }
+}
